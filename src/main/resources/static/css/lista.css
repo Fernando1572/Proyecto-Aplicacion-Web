@@ -1,11 +1,3 @@
-/*
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
-*/
-/* 
-    Created on : 17 may 2026, 3:40:17 p.m.
-    Author     : fer_g
-*/
 html,
 body{
 
@@ -15,6 +7,8 @@ body{
     margin: 0;
     padding: 0;
 }
+
+/* FONDO GENERAL */
 
 body{
 
@@ -28,7 +22,7 @@ body{
     min-height: 100vh;
 }
 
-/* CONTENEDOR LOGIN Y REGISTER */
+/* LOGIN Y REGISTER */
 
 .auth-container{
 
@@ -39,7 +33,7 @@ body{
     align-items: center;
 }
 
-/* LOGIN Y REGISTER */
+/* TARJETA LOGIN */
 
 .login-card{
 
