@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Dashboard - Lista de Compras</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/lista.css}">
+
+</head>
+<body>
+    
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom px-4">
+        <div class="container-fluid">
+            <!-- IZQUIERDA -->
+            <div class="d-flex align-items-center gap-3">
+
+                <!-- LOGO -->
+                <img src="/img/logo.png" alt="Logo" class="logo">
+
+                <!-- LOGOUT -->
+                <form th:action="@{/logout}" method="post">
+                    <button class="btn btn-danger">
+                        Cerrar Sesión
+                    </button>
+                </form>
+            </div>
+            
+            <!-- DERECHA -->
+            <div class="d-flex align-items-center gap-3">
+                
+                <h5 class="m-0">
+                    Bienvenido: <span th:text="${nombreUsuario}"></span>
+                </h5>
+                
+                <button class="btn btn-warning">
+                    Planes de Suscripción
+                </button>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- BOTONES -->
+    <div class="container dashboard-container">
+        <div class="dashboard-buttons">
+            <div class="row g-4">
+                
+                <div class="col-md-6">
+                    <button class="btn btn-primary w-100 dashboard-btn">
+                        Crear Listas
+                    </button>
+                </div>
+
+                <div class="col-md-6">
+                    <button class="btn btn-success w-100 dashboard-btn">
+                        Ver Listas Creadas
+                    </button>
+                </div>
+
+                <div class="col-md-6">
+                    <button class="btn btn-info w-100 dashboard-btn">
+                        Ver Categorías
+                    </button>
+                </div>
+
+                <div class="col-md-6">
+                    <button class="btn btn-secondary w-100 dashboard-btn" disabled>
+                        Crear Categoría
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

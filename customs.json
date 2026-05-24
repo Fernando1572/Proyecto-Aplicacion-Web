@@ -1,0 +1,11 @@
+{
+    "elements": {},
+    "attributes": {
+        "th:if": {},
+        "th:text": {},
+        "th:action": {},
+        "th:href": {
+            "context": "link"
+        }
+    }
+}
