@@ -6,6 +6,7 @@
         "th:action": {},
         "th:href": {
             "context": "link"
-        }
+        },
+        "th:field": {}
     }
 }
