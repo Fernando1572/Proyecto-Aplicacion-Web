@@ -7,6 +7,7 @@
         "th:href": {
             "context": "link"
         },
-        "th:field": {}
+        "th:field": {},
+        "th:each": {}
     }
 }

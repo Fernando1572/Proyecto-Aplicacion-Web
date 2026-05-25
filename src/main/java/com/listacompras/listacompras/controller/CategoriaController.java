@@ -38,4 +38,11 @@ public class CategoriaController {
 
         return "redirect:/dashboard";
     }
+    
+    @GetMapping("/categorias")
+    public String verCategorias(Model model) {
+        model.addAttribute("categorias", categoriaRepository.findAll());
+        
+        return "ver_categorias";
+    }
 }
