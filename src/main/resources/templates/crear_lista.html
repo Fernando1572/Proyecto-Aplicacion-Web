@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Crear Lista - Lista de Compras</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- CSS -->
+        <link rel="stylesheet" th:href="@{/css/lista.css}">
+
+    </head>
+    <body>
+
+        <div class="container auth-container">
+            <div class="card login-card">
+                <div class="card-body p-4">
+
+                    <h1 class="text-center mb-4">
+                        Crear Lista
+                    </h1>
+
+                    <form th:action="@{/listas/guardar}" th:object="${lista}" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" th:field="*{nombre}" placeholder="Inserte el nombre de la lista" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" th:field="*{descripcion}" rows="3" placeholder="Inserte una descripción de la lista (Opcional)"></textarea>
+                        </div>
+
+                        <button class="btn btn-primary w-100">Guardar Lista</button>
+                        <a th:href="@{/dashboard}" class="btn btn-outline-secondary w-100 mt-2">
+                            Volver
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
