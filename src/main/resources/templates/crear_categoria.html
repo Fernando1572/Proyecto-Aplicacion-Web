@@ -14,13 +14,13 @@
         <div class="container auth-container">
             <div class="card login-card">
                 <div class="card-body p-4">
-                    
+
                     <h1 class="text-center mb-4">
                         Crear Categoria
                     </h1>
 
                     <form th:action="@{/categorias/guardar}" th:object="${categoria}" method="post">
-                        
+
                         <div class="mb-3">
                             <label class="form-label">Nombre:</label>
                             <input type="text" class="form-control" th:field="*{nombre}" placeholder="Ingrese el nombre de la categoria" required>
@@ -32,12 +32,27 @@
                         </div>
 
                         <button class="btn btn-primary w-100">Guardar Categoria</button>
-                        
+
                         <a th:href="@{/dashboard}" class="btn btn-outline-secondary w-100 mt-2">Volver a la página principal</a>
                     </form>
 
                 </div>
             </div>
         </div>
+        <!-- FOOTER -->
+        <footer class="footer-custom text-center py-3 mt-auto">
+            <div class="container">
+                <span>© 2026 Lista de Compras Inc.
+                    Todos los derechos reservados.
+                </span>
+
+                <br>
+
+                <small>
+                    Powered by SpringBoot, Thymeleaf, Bootstrap, Muchos errores y desveladas
+                </small>
+
+            </div>
+        </footer>
     </body>
 </html>

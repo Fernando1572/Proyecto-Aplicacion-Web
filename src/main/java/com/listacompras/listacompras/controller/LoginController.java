@@ -48,4 +48,9 @@ public class LoginController {
         
         return "dashboard";
     }
+    
+    @GetMapping("/suscripciones")
+    public String suscripciones() {
+        return "suscripciones";
+    }
 }

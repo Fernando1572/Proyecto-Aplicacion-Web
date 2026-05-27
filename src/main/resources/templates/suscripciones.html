@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <title>Planes de Suscripción - Lista de Compras</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+        <!-- CSS -->
+        <link rel="stylesheet" th:href="@{/css/lista.css}" />
+    </head>
+
+    <body>
+        <div class="container py-5">
+            <h1 class="text-center text-black mb-5">Planes de Suscripción</h1>
+
+            <div class="row g-4">
+                <!-- GRATIS -->
+                <div class="col-md-3">
+                    <div class="card shadow plan-card">
+                        <div class="card-body text-center">
+                            <h2>Gratuito</h2>
+                            <h3 class="text-success">$0.00</h3>
+
+                            <ul class="list-group list-group-flush my-3">
+                                <li class="list-group-item">Crear/Ver listas</li>
+                                <li class="list-group-item">Crear/Ver categorías</li>
+                                <li class="list-group-item">Crear/Ver/Modificar/Eliminar productos</li>
+                                <li class="list-group-item">Hacer que la aplicación funcione con algun que otro error</li>
+                                <li class="list-group-item">Existir</li>
+                            </ul>
+
+                            <button class="btn btn-success w-100 plan-btn" disabled>
+                                Plan Actual
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRO -->
+                <div class="col-md-3">
+                    <div class="card shadow border-primary plan-card">
+                        <div class="card-body text-center">
+                            <h2>Pro</h2>
+                            <h3 class="text-primary">$99.00/mes</h3>
+
+                            <ul class="list-group list-group-flush my-3">
+                                <li class="list-group-item">Todo lo anterior</li>
+                                <li class="list-group-item">Modificar categorias</li>
+                                <li class="list-group-item">Musica de fondo</li>
+                                <li class="list-group-item">Soporte limitado a HatGPT</li>
+                            </ul>
+
+                            <button class="btn btn-primary w-100 plan-btn">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRO PLUS -->
+                <div class="col-md-3">
+                    <div class="card shadow border-warning plan-card">
+                        <div class="card-body text-center">
+                            <h2>Pro Plus</h2>
+                            <h3 class="text-warning">$499.00/mes</h3>
+
+                            <ul class="list-group list-group-flush my-3">
+                                <li class="list-group-item">Todo lo anterior</li>
+                                <li class="list-group-item">HatGPT mejorado</li>
+                                <li class="list-group-item">Soporte menos limitado a HatGPT</li>
+                                <li class="list-group-item">Asistente que recomienda productos</li>
+                            </ul>
+
+                            <button class="btn btn-warning w-100 plan-btn">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRO MAX -->
+                <div class="col-md-3">
+                    <div class="card shadow border-danger plan-card">
+                        <div class="card-body text-center">
+                            <h2>Pro Max</h2>
+                            <h3 class="text-danger">$999.00/mes</h3>
+
+                            <ul class="list-group list-group-flush my-3">
+                                <li class="list-group-item">Todo lo anterior</li>
+                                <li class="list-group-item">Soporte completo a HatGPT</li>
+                                <li class="list-group-item">Pedidos dentro de la App</li>
+                                <li class="list-group-item">Código fuente de la aplicación</li>
+                            </ul>
+
+                            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn btn-danger w-100 plan-btn">Comprar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VOLVER -->
+            <div class="text-center mt-5">
+                <a th:href="@{/dashboard}" class="btn btn-light">
+                    Volver al Dashboard
+                </a>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <footer class="footer-custom text-center py-3 mt-auto">
+            <div class="container">
+                <span>© 2026 Lista de Compras Inc.
+                    Todos los derechos reservados.
+                </span>
+
+                <br>
+
+                <small>
+                    Powered by SpringBoot, Thymeleaf, Bootstrap, Muchos errores y desveladas
+                </small>
+
+            </div>
+        </footer>
+    </body>
+</html>

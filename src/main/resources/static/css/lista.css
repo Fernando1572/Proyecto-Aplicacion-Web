@@ -142,3 +142,61 @@ body{
 
     background-color: rgba(13,110,253,0.1);
 }
+
+/* TARJETAS SUSCRIPCIONES */
+
+.plan-card{
+
+    display: flex;
+
+    flex-direction: column;
+
+    height: 100%;
+}
+
+/* CUERPO */
+
+.plan-card .card-body{
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+/* BOTON ABAJO */
+
+.plan-btn{
+
+    margin-top: auto;
+}
+
+/* FOOTER */
+
+.footer-custom{
+
+    background: rgba(0, 0, 0, 0.75);
+
+    color: white;
+
+    backdrop-filter: blur(5px);
+
+    border-top: 1px solid rgba(255,255,255,0.1);
+
+    width: 100%;
+}
+
+/* PARA QUE EL FOOTER SE QUEDE ABAJO */
+
+body{
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.dashboard-container{
+
+    flex: 1;
+}
