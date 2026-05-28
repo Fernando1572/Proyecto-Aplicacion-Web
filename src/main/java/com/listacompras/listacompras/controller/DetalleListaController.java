@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.ui.Model;
 
 import com.listacompras.listacompras.model.*;
 import com.listacompras.listacompras.repository.*;
@@ -39,7 +40,7 @@ public class DetalleListaController {
             @RequestParam Integer productoId,
             @RequestParam Integer cantidad,
             @RequestParam String prioridad) {
-        Lista lista = listaRepository.findById(id).orElse(null);
+        /*Lista lista = listaRepository.findById(id).orElse(null);
 
         Producto producto = productoRepository.findById(productoId).orElse(null);
 
@@ -53,7 +54,9 @@ public class DetalleListaController {
         detalle.setEstado(false);
         detalle.setPrecio(producto.getPrecio());
 
-        detalleRepository.save(detalle);
+        detalleRepository.save(detalle);*/
+        
+        detalleRepository.agregarProductoLista(id, productoId, cantidad, prioridad);
 
         return "redirect:/listas/" + id + "/productos";
     }
@@ -109,6 +112,44 @@ public class DetalleListaController {
                 .orElse(null);
         
         detalleRepository.deleteByListaAndProducto(lista, producto);
+        
+        return "redirect:/listas/" + listId;
+    }
+    
+    @GetMapping("/listas/{listId}/productos/{prodId}/editar")
+    public String mostrarEditarProducto(@PathVariable Integer listId, @PathVariable Integer prodId, Model model) {
+        Lista lista = listaRepository
+                .findById(listId)
+                .orElse(null);
+        Producto producto = productoRepository
+                .findById(prodId)
+                .orElse(null);
+        
+        DetalleLista detalle = detalleRepository
+            .findByListaAndProducto(lista, producto);
+        
+        model.addAttribute("detalle", detalle);
+        
+        return "editar_producto_lista";
+    }
+    
+    @PostMapping("/listas/{listId}/productos/{prodId}/editar")
+    public String editarProducto(@PathVariable Integer listId, @PathVariable Integer prodId, @ModelAttribute DetalleLista detalleEditado) {
+        Lista lista = listaRepository
+                .findById(listId)
+                .orElse(null);
+        Producto producto = productoRepository
+                .findById(prodId)
+                .orElse(null);
+        
+        DetalleLista detalle = detalleRepository
+            .findByListaAndProducto(lista, producto);
+        
+        detalle.setCantidad(detalleEditado.getCantidad());
+        detalle.setPrioridad(detalleEditado.getPrioridad());
+        detalle.setEstado(detalleEditado.getEstado());
+        
+        detalleRepository.save(detalle);
         
         return "redirect:/listas/" + listId;
     }

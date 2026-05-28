@@ -18,7 +18,7 @@
 
                 <div class="mb-4">
                     <div class="row text-center mb-3">
-                        
+
                         <div class="col-md-4">
                             <h5>Nombre</h5>
                             <p th:text="${lista.nombre}"></p>
@@ -81,16 +81,25 @@
                                     <span th:if="${detalle.estado == false}" class="badge bg-warning text-dark">Pendiente</span>
                                 </td>
                                 <td class="text-center">
+                                    <!-- EDITAR PRODUCTO GLOBAL -->
+                                    <a th:href="@{/productos/{id}/editar(id=${detalle.producto.id})}" class="btn btn-warning btn-sm w-100 mb-2">
+                                        Editar Producto
+                                    </a>
+
+                                    <!-- EDITAR DETALLE LISTA -->
+                                    <a th:href="@{/listas/{listId}/productos/{prodId}/editar(listId=${detalle.lista.id}, prodId=${detalle.producto.id})}" class="btn btn-info btn-sm w-100 mb-2">
+                                        Editar Lista
+                                    </a>
+
+                                    <!-- ELIMINAR -->
                                     <form th:action="@{/listas/{listId}/productos/{prodId}/eliminar(listId=${detalle.lista.id}, prodId=${detalle.producto.id})}" method="post">
                                         <button class="btn btn-danger btn-sm w-100">
                                             Eliminar
                                         </button>
                                     </form>
-
                                 </td>
-
                             </tr>
-
+                            
                         </tbody>
                     </table>
 

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Editar Productos En Lista - Lista de Compras</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+        <!-- CSS -->
+        <link rel="stylesheet" th:href="@{/css/lista.css}" />
+    </head>
+    <body>
+        <div class="container py-5">
+            <div class="card shadown-lg p-4" style="max-width: 700px; margin: auto;">
+                <h1 class="text-center mb-4">Editar Producto</h1>
+                <form th:action="@{/listas/{listId}/productos/{prodId}/editar(listId=${detalle.lista.id}, prodId=${detalle.producto.id})}" th:object="${detalle}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Producto
+                        </label>
+                        <input type="text" class="form-control" th:value="${detalle.producto.nombre}" disabled>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Cantidad
+                        </label>
+                        <input type="number" class="form-control" th:field="*{cantidad}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Prioridad
+                        </label>
+                        <select class="form-select" th:field="*{prioridad}">
+                            <option value="Alta">Alta</option>
+                            <option value="Media">Media</option>
+                            <option value="Baja">Baja</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Estado
+                        </label>
+                        <select class="form-select" th:field="*{estado}">
+                            <option value="false">Pendiente</option>
+                            <option value="true">Comprado</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-warning w-100">
+                            Guardar Cambios
+                        </button>
+                        <a th:href="@{/listas/{id}(id=${detalle.lista.id})}" class="btn btn-secondary w-100">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer-custom text-center py-3 mt-auto">
+            <div class="container">
+                <span>© 2026 Lista de Compras Inc.
+                    Todos los derechos reservados.
+                </span>
+
+                <br>
+
+                <small>
+                    Powered by SpringBoot, Thymeleaf, Bootstrap, Muchos errores y desveladas
+                </small>
+
+            </div>
+        </footer>
+    </body>
+</html>

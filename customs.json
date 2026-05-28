@@ -8,6 +8,7 @@
             "context": "link"
         },
         "th:field": {},
-        "th:each": {}
+        "th:each": {},
+        "th:value": {}
     }
 }
