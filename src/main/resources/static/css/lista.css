@@ -1,3 +1,7 @@
+/* =========================================================
+   CONFIGURACIÓN GENERAL DEL DOCUMENTO
+========================================================= */
+
 html,
 body{
 
@@ -8,104 +12,140 @@ body{
     padding: 0;
 }
 
-/* FONDO GENERAL */
+/* =========================================================
+   FONDO GENERAL DE LA APLICACIÓN
+========================================================= */
 
 body{
-
+    /* Imagen de fondo principal */
     background-image: url('/img/fondo.jpg');
 
+    /* Ajuste de la imagen */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
 
+    /* Altura mínima de pantalla */
     min-height: 100vh;
 }
 
-/* LOGIN Y REGISTER */
+/* =========================================================
+   CONTENEDOR DE LOGIN Y REGISTRO
+========================================================= */
 
 .auth-container{
-
+    /* Altura mínima de pantalla */
     min-height: 100vh;
 
+    /* Centrado vertical y horizontal */
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* TARJETA LOGIN */
+/* =========================================================
+   TARJETA DE LOGIN / REGISTER
+========================================================= */
 
 .login-card{
-
+    /* Tamaño adaptable */
     width: 100%;
     max-width: 380px;
-
+    
+    /* Bordes redondeados */
     border-radius: 1rem;
-
+    
+    /* Fondo semitransparente */
     background: rgba(255,255,255,0.9);
-
+    
+    /* Efecto de desenfoque */
     backdrop-filter: blur(5px);
-
+    
+    /* Sombra */
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
-/* NAVBAR */
+/* =========================================================
+   NAVBAR PERSONALIZADA
+========================================================= */
 
 .navbar-custom{
 
+    /* Fondo semitransparente */
     background: rgba(255,255,255,0.9);
 
+    /* Desenfoque */
     backdrop-filter: blur(5px);
 
+    /* Sombra inferior */
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
 
-/* LOGO */
+/* =========================================================
+   LOGO
+========================================================= */
 
 .logo{
-
+    /* Tamaño de logo */
     width: 60px;
     height: 60px;
-
+    
+    /* Ajuste de imagen */
     object-fit: cover;
 
+    /* Bordes redondeados */
     border-radius: 10px;
 }
 
-/* DASHBOARD */
+/* =========================================================
+   CONTENEDOR PRINCIPAL DEL DASHBOARD
+========================================================= */
 
 .dashboard-container{
 
+    /* Altura restante descontando navbar */
     min-height: calc(100vh - 90px);
 
+    /* Centrado del contenido */
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* CONTENEDOR BOTONES */
+/* =========================================================
+   CONTENEDOR DE BOTONES DEL DASHBOARD
+========================================================= */
 
 .dashboard-buttons{
-
+    /* Tamaño de botones en navbar */
     max-width: 700px;
     width: 100%;
 }
 
-/* BOTONES */
+/* =========================================================
+   BOTONES DEL DASHBOARD
+========================================================= */
 
 .dashboard-btn{
 
+    /* Altura fija */
     height: 120px;
 
+    /* Texto */
     font-size: 1.3rem;
     font-weight: bold;
 
+    /* Bordes redondeados */
     border-radius: 15px;
 
+    /* Sombra */
     box-shadow: 0 5px 15px rgba(0,0,0,0.15);
 
+    /* Animación suave */
     transition: 0.2s;
 
+    /* Centrado del contenido */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -113,14 +153,18 @@ body{
     text-align: center;
 }
 
-/* HOVER */
+/* =========================================================
+   EFECTO HOVER DE BOTONES
+========================================================= */
 
 .dashboard-btn:hover{
-
+    /* Efecto de crecimiento */
     transform: scale(1.03);
 }
 
-/* TABLAS */
+/* =========================================================
+   TABLAS
+========================================================= */
 
 .tabla-categorias{
 
@@ -129,6 +173,7 @@ body{
     color: white;
 }
 
+/* Encabezados de tabla */
 .tabla-categorias th{
 
     background-color: #0d6efd !important;
@@ -138,12 +183,15 @@ body{
     text-align: center;
 }
 
+/* Efecto hover en filas */
 .table-hover tbody tr:hover{
 
     background-color: rgba(13,110,253,0.1);
 }
 
-/* TARJETAS SUSCRIPCIONES */
+/* =========================================================
+   TARJETAS DE SUSCRIPCIONES
+========================================================= */
 
 .plan-card{
 
@@ -154,7 +202,9 @@ body{
     height: 100%;
 }
 
-/* CUERPO */
+/* =========================================================
+   CUERPO DE LAS TARJETAS
+========================================================= */
 
 .plan-card .card-body{
 
@@ -163,29 +213,37 @@ body{
     flex-direction: column;
 }
 
-/* BOTON ABAJO */
+/* =========================================================
+   BOTÓN AL FINAL DE LA TARJETA
+========================================================= */
 
 .plan-btn{
 
     margin-top: auto;
 }
 
-/* FOOTER */
+/* =========================================================
+   FOOTER / PIE DE PÁGINA
+========================================================= */
 
 .footer-custom{
-
+    /* Fondo oscuro semitransparente */
     background: rgba(0, 0, 0, 0.75);
 
     color: white;
-
+    
+    /* Efecto de desenfoque */
     backdrop-filter: blur(5px);
 
+    /* Línea superior */
     border-top: 1px solid rgba(255,255,255,0.1);
 
     width: 100%;
 }
 
-/* PARA QUE EL FOOTER SE QUEDE ABAJO */
+/* =========================================================
+   CONFIGURACIÓN PARA MANTENER EL FOOTER ABAJO
+========================================================= */
 
 body{
 
@@ -195,7 +253,7 @@ body{
 
     flex-direction: column;
 }
-
+/* El contenido principal ocupa el espacio disponible */
 .dashboard-container{
 
     flex: 1;

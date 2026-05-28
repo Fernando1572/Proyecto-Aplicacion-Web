@@ -1,60 +1,124 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
     <head>
+        <!-- CONFIGURACIÓN GENERAL DE LA PÁGINA -->
         <title>Editar Productos En Lista - Lista de Compras</title>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <!-- Bootstrap -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-        <!-- CSS -->
-        <link rel="stylesheet" th:href="@{/css/lista.css}" />
+        <!-- BOOTSTRAP CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- HOJA DE ESTILOS PERSONALIZADA -->
+        <link rel="stylesheet" th:href="@{/css/lista.css}">
     </head>
     <body>
+        <!-- =========================================================
+                NAVBAR / BARRA DE NAVEGACIÓN
+             ========================================================== -->
+        <nav class="navbar navbar-expand-lg navbar-custom px-4">
+            <div class="container-fluid">
+                
+                <!-- =================================================
+                        SECCIÓN IZQUIERDA
+                     ================================================== -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Logo de la aplicación -->
+                    <img src="/img/logo.png" alt="Logo" class="logo">
+
+                    <!-- Botón de cerrar sesión -->
+                    <form th:action="@{/logout}" method="post">
+                        <button class="btn btn-outline-danger">
+                            Cerrar Sesión
+                        </button>
+                    </form>
+                </div>
+
+                <!-- =================================================
+                        SECCIÓN DERECHA
+                     ================================================== -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Botón hacia suscripciones -->
+                    <a th:href="@{/suscripciones}" class="btn btn-warning">
+                        Planes de Suscripción
+                    </a>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+                CONTENIDO PRINCIPAL
+             ========================================================== -->
         <div class="container py-5">
+            
+            <!-- Tarjeta principal -->
             <div class="card shadown-lg p-4" style="max-width: 700px; margin: auto;">
-                <h1 class="text-center mb-4">Editar Producto</h1>
+                
+                <!-- Título -->
+                <h1 class="text-center mb-4">
+                    Editar Producto
+                </h1>
+                
+                <!-- =================================================
+                        FORMULARIO DE EDICIÓN
+                     ================================================= -->
                 <form th:action="@{/listas/{listId}/productos/{prodId}/editar(listId=${detalle.lista.id}, prodId=${detalle.producto.id})}" th:object="${detalle}" method="post">
                     <div class="mb-3">
+                        
+                        <!-- Campo de nombre -->
                         <label class="form-label">
                             Producto
                         </label>
                         <input type="text" class="form-control" th:value="${detalle.producto.nombre}" disabled>
                     </div>
 
+                    <!-- Campo de cantidad -->
                     <div class="mb-3">
                         <label class="form-label">
                             Cantidad
                         </label>
                         <input type="number" class="form-control" th:field="*{cantidad}" required>
                     </div>
-
+                    
+                    <!-- Campo de prioridad -->
                     <div class="mb-3">
                         <label class="form-label">
                             Prioridad
                         </label>
+                        
                         <select class="form-select" th:field="*{prioridad}">
+                            <!-- Opciones de prioridad -->
                             <option value="Alta">Alta</option>
                             <option value="Media">Media</option>
                             <option value="Baja">Baja</option>
                         </select>
                     </div>
 
+                    <!-- Campo de estado -->
                     <div class="mb-3">
                         <label class="form-label">
                             Estado
                         </label>
                         <select class="form-select" th:field="*{estado}">
+                            <!-- Opciones de prioridad -->
                             <option value="false">Pendiente</option>
                             <option value="true">Comprado</option>
                         </select>
                     </div>
 
+                    <!-- =============================================
+                            BOTONES DE ACCIÓN
+                         ============================================= -->
                     <div class="d-flex gap-3">
+                        
+                        <!-- Guardar cambios -->
                         <button class="btn btn-warning w-100">
                             Guardar Cambios
                         </button>
+                        
+                        <!-- Cancelar y regresar -->
                         <a th:href="@{/listas/{id}(id=${detalle.lista.id})}" class="btn btn-secondary w-100">
                             Cancelar
                         </a>
@@ -64,19 +128,22 @@
             </div>
         </div>
 
-        <!-- FOOTER -->
+        <!-- FOOTER / PIE DE PÁGINA -->
         <footer class="footer-custom text-center py-3 mt-auto">
             <div class="container">
+                
+                <!-- Derechos -->
                 <span>© 2026 Lista de Compras Inc.
                     Todos los derechos reservados.
                 </span>
 
                 <br>
 
+                <!-- Tecnologías usadas -->
                 <small>
-                    Powered by SpringBoot, Thymeleaf, Bootstrap, Muchos errores y desveladas
+                    Powered by SpringBoot, Thymeleaf, Bootstrap, muchos errores y desveladas
                 </small>
-
+                
             </div>
         </footer>
     </body>

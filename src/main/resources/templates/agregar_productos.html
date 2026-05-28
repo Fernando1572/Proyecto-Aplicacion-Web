@@ -1,39 +1,88 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
     <head>
+        <!-- CONFIGURACIÓN GENERAL DE LA PÁGINA -->
         <title>Crear/Agregar Producto - Lista de Compras</title>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <!-- Bootstrap -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-        <!-- CSS -->
-        <link rel="stylesheet" th:href="@{/css/lista.css}" />
+        <!-- BOOTSTRAP CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- HOJA DE ESTILOS PERSONALIZADA -->
+        <link rel="stylesheet" th:href="@{/css/lista.css}">
     </head>
     <body>
+        <!-- =========================================================
+                NAVBAR / BARRA DE NAVEGACIÓN
+             ========================================================== -->
+        <nav class="navbar navbar-expand-lg navbar-custom px-4">
+            <div class="container-fluid">
+                
+                <!-- =================================================
+                        SECCIÓN IZQUIERDA
+                     ================================================== -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Logo de la aplicación -->
+                    <img src="/img/logo.png" alt="Logo" class="logo">
+
+                    <!-- Botón de cerrar sesión -->
+                    <form th:action="@{/logout}" method="post">
+                        <button class="btn btn-outline-danger">
+                            Cerrar Sesión
+                        </button>
+                    </form>
+                </div>
+
+                <!-- =================================================
+                        SECCIÓN DERECHA
+                     ================================================== -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Botón hacia suscripciones -->
+                    <a th:href="@{/suscripciones}" class="btn btn-warning">
+                        Planes de Suscripción
+                    </a>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+                CONTENIDO PRINCIPAL
+             ========================================================== -->
         <div class="container py-5">
+            
+            <!-- Tarjeta principal -->
             <div class="card p-4">
+                
+                <!-- Título principal -->
                 <h1 class="mb-4">
                     Agregar Productos
                 </h1>
 
+                <!-- =================================================
+                        FORMULARIO PARA AGREGAR PRODUCTOS EXISTENTES
+                     ================================================= -->
                 <form th:action="@{/listas/{id}/productos(id=${lista.id})}" method="post">
 
-                    <!-- PRODUCTO -->
+                    <!-- Campo de producto -->
                     <div class="mb-3">
                         <label class="form-label">
                             Producto
                         </label>
                         <select class="form-select" name="productoId" required>
+                            <!-- Opción por defecto -->
                             <option value="">
                                 Seleccione un producto
                             </option>
+                            
+                            <!-- Lista de productos ya dados de alta anteriormente -->
                             <option th:each="producto : ${productos}" th:value="${producto.id}" th:text="${producto.nombre}"></option>
                         </select>
                     </div>
 
-                    <!-- CANTIDAD -->
+                    <!-- Campo de Cantidad -->
                     <div class="mb-3">
                         <label class="form-label">
                             Cantidad
@@ -41,11 +90,13 @@
                         <input type="number" class="form-control" name="cantidad" min="1" placeholder="Ingrese la cantidad del producto" required>
                     </div>
 
-                    <!-- PRIORIDAD -->
+                    <!-- Campo de Prioridad de pruducto -->
                     <div class="mb-3">
                         <label class="form-label">
                             Prioridad
                         </label>
+                        
+                        <!-- Opciones de prioridad -->
                         <select class="form-select" name="prioridad">
                             <option>Alta</option>
                             <option>Media</option>
@@ -53,81 +104,108 @@
                         </select>
                     </div>
 
+                    <!-- Botón para agregar el producto -->
                     <button class="btn btn-primary w-100">
                         Agregar Producto
                     </button>
                 </form>
 
+                <!-- Separador -->
                 <hr class="my-5">
+                
+                <!-- =================================================
+                        FORMULARIO PARA CREAR UN PRODUCTO NUEVO
+                     ================================================= -->
                 <div class="card p-4">
+                    <!-- Título -->
                     <h2 class="mb-4">Crear Producto Nuevo</h2>
+                    
+                    <!-- Formulario -->
                     <form th:action="@{/listas/{id}/productos/nuevo(id=${lista.id})}" method="post">
 
-                        <!-- NOMBRE -->
+                        <!-- Campo de Nombre-->
                         <div class="mb-3">
                             <label class="form-label">Nombre</label>
                             <input type="text" class="form-control" name="nombre" placeholder="Ingrese el nombre del producto" required>
                         </div>
 
-                        <!-- DESCRIPCION -->
+                        <!-- Campo de Descripción-->
                         <div class="mb-3">
                             <label class="form-label">Descripción</label>
                             <textarea class="form-control" name="descripcion" placeholder="Ingrese una descripción del producto (Opcional)"></textarea>
                         </div>
 
-                        <!-- IMAGEN -->
+                        <!-- Campo de Url de imagen -->
                         <div class="mb-3">
                             <label class="form-label">URL Imagen</label>
                             <input type="text" class="form-control" name="imagen" placeholder="Ingrese una URL de la imagen del producto (Opcional)">
                         </div>
 
-                        <!-- PRECIO -->
+                        <!-- Campo de Precio -->
                         <div class="mb-3">
                             <label class="form-label">Precio</label>
                             <input type="number" step="0.01" class="form-control" name="precio" placeholder="Ingrese el precio del producto del producto" required>
                         </div>
 
-                        <!-- CATEGORIA -->
+                        <!-- Campo de Categoria -->
                         <div class="mb-3">
                             <label class="form-label">Categoría</label>
 
                             <select class="form-select" name="categoriaId" required>
+                                
+                                <!-- Opción por defecto -->
                                 <option value="">Seleccione una categoría</option>
+                                
+                                <!-- Lista de categorías disponibles-->
                                 <option th:each="categoria : ${categorias}" th:value="${categoria.id}" th:text="${categoria.nombre}"></option>
                             </select>
                         </div>
 
-                        <!-- CANTIDAD -->
+                        <!-- Campo de Cantidad -->
                         <div class="mb-3">
                             <label class="form-label">Cantidad</label>
                             <input type="number" class="form-control" name="cantidad" min="1" placeholder="Ingrese la cantidad del producto" required>
                         </div>
 
-                        <!-- PRIORIDAD -->
+                        <!-- Campo de Prioridad de producto -->
                         <div class="mb-3">
                             <label class="form-label">Prioridad</label>
 
                             <select class="form-select" name="prioridad">
+                                
+                                <!-- Opciones de prioridad -->
                                 <option>Alta</option>
                                 <option>Media</option>
                                 <option selected>Baja</option>
                             </select>
                         </div>
 
+                        <!-- Botón para crear y agregar el producto -->
                         <button class="btn btn-success w-100">
                             Crear y Agregar Producto
                         </button>
                     </form>
                 </div>
 
-                <!-- Productos ya añadidos -->
+                <!-- =================================================
+                        TABLA DE PRODUCTOS AGREGADOS
+                     ================================================= -->
+                
+                <!-- Separador -->
                 <hr class="my-5">
+                
+                <!-- Título -->
                 <h2 class="mb-4 text-white">
                     Productos Agregados
                 </h2>
 
+                <!-- Contenedor responsive para la tabla -->
                 <div class="table-responsive">
+                    
+                    <!-- Tabla principal -->
                     <table class="table table-primary table-striped table-hover">
+                        
+                        <!-- Encabezado -->
                         <thead>
                             <tr>
                                 <th>Imagen</th>
@@ -140,63 +218,84 @@
                             </tr>
                         </thead>
 
+                        <!-- Cuerpo de la tabla -->
                         <tbody>
                             <tr th:each="detalle : ${detalles}">
-                                <!-- MOSTRAR IMAGEN -->
+                                <!-- Mostrar imagen del producto -->
                                 <td>
-                                    <!-- Si hay alguna imagen -->
+                                    <!-- Mostrar imagen si existe -->
                                     <img th:if="${detalle.producto.imagen != null && !#strings.isEmpty(detalle.producto.imagen)}" th:src="${detalle.producto.imagen}" alt="Producto" width="80" height="80" class="rouded object-fit-cover">
 
-                                    <!-- Si no hay imagen -->
+                                    <!-- Mostrar imagen por defecto si no existe -->
                                     <img th:if="${detalle.producto.imagen == null || #strings.isEmpty(detalle.producto.imagen)}" src="https://placehold.co/80x80?text=Sin+Imagen" alt="Sin imagen" class="rounded">
                                 </td>
+                                <!-- Campo de nombre -->
                                 <td th:text="${detalle.producto.nombre}"></td>
+                                <!-- Campo de precio -->
                                 <td th:text="${detalle.precio}"></td>
+                                <!-- Campo de cantidad -->
                                 <td th:text="${detalle.cantidad}"></td>
+                                <!-- Campo de prioridad de producto -->
                                 <td th:text="${detalle.prioridad}"></td>
-                                <td>
+                                <!-- Campo de estado del producto -->
+                                <td></td>
+                                    <!-- Producto comprado -->
                                     <span th:if="${detalle.estado == true}" class="badge bg-success">
                                         Comprado
                                     </span>
 
+                                    <!-- Producto pendiente -->
                                     <span th:if="${detalle.estado == false}" class="badge bg-warning text-dark">
                                         Pendiente
                                     </span>
                                 </td>
+                                
+                                <!-- =====================================
+                                        OPERACIONES
+                                     ===================================== -->
                                 <td>
+                                    <!-- Formulario para eliminar producto -->
                                     <form th:action="@{/listas/{listId}/productos/{prodId}/eliminar(listId=${detalle.lista.id}, prodId=${detalle.producto.id})}" method="post">
                                         <button class="btn btn-danger btn-sm">Eliminar</button>
                                     </form>
                                 </td>
-                                
+
                             </tr>
                         </tbody>
                     </table>
 
                 </div>
 
+                <!-- =================================================
+                        BOTÓN PARA VOLVER AL DASHBOARD
+                     ================================================= -->
                 <div class="text-center mt-4">
+                    
+                    <!-- Botón para regresar a la página principal -->
                     <a th:href="@{/dashboard}" class="btn btn-outline-secondary w-100 mt-2">
-                        Volver
+                        Volver a la Página Principal
                     </a>
                 </div>
 
             </div>
         </div>
 
-        <!-- FOOTER -->
+        <!-- FOOTER / PIE DE PÁGINA -->
         <footer class="footer-custom text-center py-3 mt-auto">
             <div class="container">
+                
+                <!-- Derechos -->
                 <span>© 2026 Lista de Compras Inc.
                     Todos los derechos reservados.
                 </span>
 
                 <br>
 
+                <!-- Tecnologías usadas -->
                 <small>
-                    Powered by SpringBoot, Thymeleaf, Bootstrap, Muchos errores y desveladas
+                    Powered by SpringBoot, Thymeleaf, Bootstrap, muchos errores y desveladas
                 </small>
-
+                
             </div>
         </footer>
     </body>

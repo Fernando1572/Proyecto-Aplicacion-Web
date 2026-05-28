@@ -1,44 +1,54 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-
     <head>
-
+        <!-- CONFIGURACIÓN GENERAL DE LA PÁGINA -->
         <title>Dashboard - Lista de Compras</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <!-- Bootstrap -->
+        <!-- BOOTSTRAP CSS -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-        <!-- CSS -->
+        <!-- HOJA DE ESTILOS PERSONALIZADA -->
         <link rel="stylesheet" th:href="@{/css/lista.css}">
 
     </head>
     <body>
 
-        <!-- NAVBAR -->
+        <!-- =========================================================
+                NAVBAR / BARRA DE NAVEGACIÓN
+             ========================================================== -->
         <nav class="navbar navbar-expand-lg navbar-custom px-4">
             <div class="container-fluid">
-                <!-- IZQUIERDA -->
+                
+                <!-- =================================================
+                        SECCIÓN IZQUIERDA
+                     ================================================== -->
+                
                 <div class="d-flex align-items-center gap-3">
 
-                    <!-- LOGO -->
+                    <!-- Logo de la aplicación -->
                     <img src="/img/logo.png" alt="Logo" class="logo">
 
-                    <!-- LOGOUT -->
+                    <!-- Botón de cerrar sesión -->
                     <form th:action="@{/logout}" method="post">
                         <button class="btn btn-outline-danger">
                             Cerrar Sesión
                         </button>
                     </form>
+                    
                 </div>
 
-                <!-- DERECHA -->
+                <!-- =================================================
+                        SECCIÓN DERECHA
+                     ================================================== -->
                 <div class="d-flex align-items-center gap-3">
 
+                    <!-- Nombre del usuario autenticado -->
                     <h5 class="m-0">
                         Bienvenido: <span th:text="${nombreUsuario}"></span>
                     </h5>
 
+                    <!-- Botón hacia suscripciones -->
                     <a th:href="@{/suscripciones}" class="btn btn-warning">
                         Planes de Suscripción
                     </a>
@@ -47,51 +57,69 @@
             </div>
         </nav>
 
-        <!-- BOTONES -->
+        <!-- =========================================================
+                BOTONES PRINCIPALES DEL DASHBOARD
+             ========================================================== -->
         <div class="container dashboard-container">
             <div class="dashboard-buttons">
                 <div class="row g-4">
 
+                    <!-- =============================================
+                            CREAR LISTA
+                         ============================================== -->
                     <div class="col-md-6">
                         <a th:href="@{/listas/crear}" class="btn btn-primary w-100 dashboard-btn">
                             Crear Lista
                         </a>
                     </div>
 
+                    <!-- =============================================
+                            VER LISTAS
+                         ============================================== -->
                     <div class="col-md-6">
                         <a th:href="@{/listas}" class="btn btn-success w-100 dashboard-btn">
                             Ver Listas Creadas
                         </a>
                     </div>
 
+                    <!-- =============================================
+                            VER CATEGORÍAS
+                         ============================================== -->
                     <div class="col-md-6">
                         <a th:href="@{/categorias}" class="btn btn-info w-100 dashboard-btn">
                             Ver Categorías
                         </a>
                     </div>
 
+                    <!-- =============================================
+                            CREAR CATEGORÍA
+                         ============================================== -->
                     <div class="col-md-6">
                         <a th:href="@{/categorias/crear}" class="btn btn-secondary w-100 dashboard-btn">
                             Crear Categoria
                         </a>
                     </div>
+                    
                 </div>
             </div>
         </div>
 
-        <!-- FOOTER -->
+        <!-- FOOTER / PIE DE PÁGINA -->
         <footer class="footer-custom text-center py-3 mt-auto">
             <div class="container">
+                
+                <!-- Derechos -->
                 <span>© 2026 Lista de Compras Inc.
                     Todos los derechos reservados.
                 </span>
 
                 <br>
 
+                <!-- Tecnologías usadas -->
                 <small>
-                    Powered by SpringBoot, Thymeleaf, Bootstrap, Muchos errores y desveladas
+                    Powered by SpringBoot, Thymeleaf, Bootstrap, muchos errores y desveladas
                 </small>
-
+                
             </div>
         </footer>
     </body>

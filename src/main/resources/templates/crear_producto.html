@@ -1,57 +1,116 @@
+<!-- Esta página esta hecha para pruebas de la base de datos,
+     Por el moemnto, no hay manera de llegar a esta pagina por medio
+     de la aplicación, solo por url
+-->
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
     <head>
+        <!-- CONFIGURACIÓN GENERAL DE LA PÁGINA -->
         <title>Crear Producto - Lista de Compras</title>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <!-- Bootstrap -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-        <!-- CSS -->
-        <link rel="stylesheet" th:href="@{/css/lista.css}" />
+        <!-- BOOTSTRAP CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- HOJA DE ESTILOS PERSONALIZADA -->
+        <link rel="stylesheet" th:href="@{/css/lista.css}">
     </head>
     <body>
+        <!-- =========================================================
+                NAVBAR / BARRA DE NAVEGACIÓN
+             ========================================================== -->
+        <nav class="navbar navbar-expand-lg navbar-custom px-4">
+            <div class="container-fluid">
+                
+                <!-- =================================================
+                        SECCIÓN IZQUIERDA
+                     ================================================== -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Logo de la aplicación -->
+                    <img src="/img/logo.png" alt="Logo" class="logo">
+
+                    <!-- Botón de cerrar sesión -->
+                    <form th:action="@{/logout}" method="post">
+                        <button class="btn btn-outline-danger">
+                            Cerrar Sesión
+                        </button>
+                    </form>
+                </div>
+
+                <!-- =================================================
+                        SECCIÓN DERECHA
+                     ================================================== -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Botón hacia suscripciones -->
+                    <a th:href="@{/suscripciones}" class="btn btn-warning">
+                        Planes de Suscripción
+                    </a>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+                CONTENEDOR PRINCIPAL
+             ========================================================== -->
         <div class="container auth-container">
+            
+            <!-- Tarjeta principal -->
             <div class="card login-card">
                 <div class="card-body p-4">
-                    <h1 class="text-center mb-4">Crear Producto</h1>
+                    
+                    <!-- Título -->
+                    <h1 class="text-center mb-4">
+                        Crear Producto
+                    </h1>
 
+                    <!-- =================================================
+                            FORMULARIO DE CREACIÓN DE PRODUCTOS
+                         ================================================== -->
                     <form th:action="@{/productos/guardar}" th:object="${producto}" method="post">
-                        <!-- Nombre -->
+                        
+                        <!-- Campo de nombre -->
                         <div class="mb-3">
                             <label class="form-label">Nombre</label>
                             <input type="text" class="form-control" th:field="*{nombre}" placeholder="Ingrese el nombre del producto" required>
                         </div>
 
-                        <!-- DESCRIPCION -->
+                        <!-- Campo de descripción -->
                         <div class="mb-3">
                             <label class="form-label">Descripción</label>
                             <textarea class="form-control" th:field="*{descripcion}" placeholder="Inserte una descripción del producto (Opcional)"></textarea>
                         </div>
 
-                        <!-- IMAGEN -->
+                        <!-- Campo de url de imagen -->
                         <div class="mb-3">
                             <label class="form-label">URL Imagen</label>
                             <input type="text" class="form-control" th:field="*{imagen}" placeholder="Ingrese un link a una imagen del producto (Opcional)">
                         </div>
 
-                        <!-- PRECIO -->
+                        <!-- Campo de precio -->
                         <div class="mb-3">
                             <label class="form-label">Precio</label>
                             <input type="number" step="0.01" class="form-control" th:field="*{precio}">
                         </div>
 
-                        <!-- CATEGORIA -->
+                        <!-- Campo de Categoría -->
                         <div class="mb-3">
                             <label class="form-label">Categoria</label>
                             <select class="form-select" th:field="*{categoria}" required>
+                                <!-- Opción por defecto -->
                                 <option value="">Selecciona una categoria</option>
+                                
+                                <!-- Categorías disponibles -->
                                 <option th:each="categoria : ${categorias}" th:value="${categoria.id}" th:text="${categoria.nombre}"></option>
                             </select>
                         </div>
 
+                        <!-- =============================================
+                                BOTÓN GUARDAR
+                             ============================================== -->
                         <button class="btn btn-primary w-100">
                             Guardar Producto
                         </button>
@@ -61,19 +120,22 @@
             </div>
         </div>
 
-        <!-- FOOTER -->
+        <!-- FOOTER / PIE DE PÁGINA -->
         <footer class="footer-custom text-center py-3 mt-auto">
             <div class="container">
+                
+                <!-- Derechos -->
                 <span>© 2026 Lista de Compras Inc.
                     Todos los derechos reservados.
                 </span>
 
                 <br>
 
+                <!-- Tecnologías usadas -->
                 <small>
-                    Powered by SpringBoot, Thymeleaf, Bootstrap, Muchos errores y desveladas
+                    Powered by SpringBoot, Thymeleaf, Bootstrap, muchos errores y desveladas
                 </small>
-
+                
             </div>
         </footer>
     </body>

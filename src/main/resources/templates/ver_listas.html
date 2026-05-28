@@ -1,22 +1,70 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
     <head>
+        <!-- CONFIGURACIÓN GENERAL DE LA PÁGINA -->
         <title>Ver Listas - Lista de Compras</title>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <!-- Bootstrap -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-        <!-- CSS -->
-        <link rel="stylesheet" th:href="@{/css/lista.css}" />
+        <!-- BOOTSTRAP CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- HOJA DE ESTILOS PERSONALIZADA -->
+        <link rel="stylesheet" th:href="@{/css/lista.css}">
     </head>
     <body>
-        <div class="container py-5">
-            <h1 class="text-black mb-4">Listas Creadas</h1>
+        <!-- =========================================================
+                NAVBAR / BARRA DE NAVEGACIÓN
+             ========================================================== -->
+        <nav class="navbar navbar-expand-lg navbar-custom px-4">
+            <div class="container-fluid">
+                
+                <!-- =================================================
+                        SECCIÓN IZQUIERDA
+                     ================================================== -->
+                <div class="d-flex align-items-center gap-3">
 
+                    <!-- Logo de la aplicación -->
+                    <img src="/img/logo.png" alt="Logo" class="logo">
+
+                    <!-- Botón de cerrar sesión -->
+                    <form th:action="@{/logout}" method="post">
+                        <button class="btn btn-outline-danger">
+                            Cerrar Sesión
+                        </button>
+                    </form>
+                </div>
+
+                <!-- =================================================
+                        SECCIÓN DERECHA
+                     ================================================== -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Botón hacia suscripciones -->
+                    <a th:href="@{/suscripciones}" class="btn btn-warning">
+                        Planes de Suscripción
+                    </a>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+                CONTENEDOR PRINCIPAL
+             ========================================================== -->
+        <div class="container py-5">
+            
+            <!-- Título -->
+            <h1 class="text-black mb-4">
+                Listas Creadas
+            </h1>
+
+            <!-- =====================================================
+                    TABLA DE LISTAS
+                 ====================================================== -->
             <div class="table-responsive">
                 <table class="table table-primary table-striped table-hover">
+                    
+                    <!-- CABECERA -->
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -29,23 +77,41 @@
                         </tr>
                     </thead>
 
+                    <!-- CUERPO -->
                     <tbody>
+                        <!-- =============================================
+                                RECORRER LISTAS
+                             ============================================== -->
                         <tr th:each="lista : ${listas}">
+                            <!-- Campo de id -->
                             <td th:text="${lista.id}"></td>
+                            <!-- Campo de nombre -->
                             <td th:text="${lista.nombre}"></td>
+                            <!-- Campo de descripcion -->
                             <td th:text="${lista.descripcion}"></td>
+                            <!-- Campo de estado de lista -->
                             <td>
+                                <!-- Lista completada -->
                                 <span th:if="${lista.estado == true}" class="badge bg-success">
                                     Completada
                                 </span>
 
+                                <!-- Lista pendiente -->
                                 <span th:if="${lista.estado == false}" class="badge bg-warning text-dark">
                                     Pendiente
                                 </span>
                             </td>
+                            <!-- Campo de fecha -->
                             <td th:text="${lista.fecha}"></td>
+                            <!-- Campo de total de lista -->
                             <td th:text="${lista.total}"></td>
+                            
+                            <!-- =========================================
+                                    OPERACIONES
+                                 ========================================== -->
                             <td>
+                                
+                                <!-- Botón para ver productos -->
                                 <a th:href="@{/listas/{id}(id=${lista.id})}" class="btn btn-primary btn-sm">
                                     Ver Productos
                                 </a> 
@@ -55,6 +121,9 @@
                 </table>
             </div>
 
+            <!-- =====================================================
+                    BOTÓN VOLVER
+                 ====================================================== -->
             <div class="text-center mt-4">
                 <a th:href="@{/dashboard}" class="btn btn-light">
                     Volver a la Página Principal
@@ -62,20 +131,23 @@
             </div>
 
         </div>
-        
-        <!-- FOOTER -->
+
+        <!-- FOOTER / PIE DE PÁGINA -->
         <footer class="footer-custom text-center py-3 mt-auto">
             <div class="container">
+                
+                <!-- Derechos -->
                 <span>© 2026 Lista de Compras Inc.
                     Todos los derechos reservados.
                 </span>
 
                 <br>
 
+                <!-- Tecnologías usadas -->
                 <small>
-                    Powered by SpringBoot, Thymeleaf, Bootstrap, Muchos errores y desveladas
+                    Powered by SpringBoot, Thymeleaf, Bootstrap, muchos errores y desveladas
                 </small>
-
+                
             </div>
         </footer>
     </body>
