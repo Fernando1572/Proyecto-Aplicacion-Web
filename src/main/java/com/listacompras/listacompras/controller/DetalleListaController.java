@@ -42,7 +42,7 @@ public class DetalleListaController {
         Lista lista = listaRepository.findById(id).orElse(null);
 
         Producto producto = productoRepository.findById(productoId).orElse(null);
-        
+
         DetalleLista detalle = new DetalleLista();
 
         detalle.setLista(lista);
@@ -95,7 +95,21 @@ public class DetalleListaController {
         detalle.setEstado(false);
         detalle.setPrecio(precio);
         detalleRepository.save(detalle);
-        
+
         return "redirect:/listas/" + id + "/productos";
+    }
+
+    @PostMapping("/listas/{listId}/productos/{prodId}/eliminar")
+    public String eliminarProducto(@PathVariable Integer listId, @PathVariable Integer prodId) {
+        Lista lista = listaRepository
+                .findById(listId)
+                .orElse(null);
+        Producto producto = productoRepository
+                .findById(prodId)
+                .orElse(null);
+        
+        detalleRepository.deleteByListaAndProducto(lista, producto);
+        
+        return "redirect:/listas/" + listId;
     }
 }

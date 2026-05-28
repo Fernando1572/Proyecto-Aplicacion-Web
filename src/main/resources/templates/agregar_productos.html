@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
     <head>
-        <title>Crear Producto - Lista de Compras</title>
+        <title>Crear/Agregar Producto - Lista de Compras</title>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -136,6 +136,7 @@
                                 <th>Cantidad</th>
                                 <th>Prioridad</th>
                                 <th>Estado</th>
+                                <th>Operaciones</th>
                             </tr>
                         </thead>
 
@@ -162,6 +163,12 @@
                                         Pendiente
                                     </span>
                                 </td>
+                                <td>
+                                    <form th:action="@{/listas/{listId}/productos/{prodId}/eliminar(listId=${detalle.lista.id}, prodId=${detalle.producto.id})}" method="post">
+                                        <button class="btn btn-danger btn-sm">Eliminar</button>
+                                    </form>
+                                </td>
+                                
                             </tr>
                         </tbody>
                     </table>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Ver Listas - Lista de Compras</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+        <!-- CSS -->
+        <link rel="stylesheet" th:href="@{/css/lista.css}" />
+    </head>
+    <body>
+        <div class="container py-5">
+            <h1 class="text-black mb-4">Listas Creadas</h1>
+
+            <div class="table-responsive">
+                <table class="table table-primary table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Operaciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="lista : ${listas}">
+                            <td th:text="${lista.id}"></td>
+                            <td th:text="${lista.nombre}"></td>
+                            <td th:text="${lista.descripcion}"></td>
+                            <td>
+                                <span th:if="${lista.estado == true}" class="badge bg-success">
+                                    Completada
+                                </span>
+
+                                <span th:if="${lista.estado == false}" class="badge bg-warning text-dark">
+                                    Pendiente
+                                </span>
+                            </td>
+                            <td th:text="${lista.fecha}"></td>
+                            <td th:text="${lista.total}"></td>
+                            <td>
+                                <a th:href="@{/listas/{id}(id=${lista.id})}" class="btn btn-primary btn-sm">
+                                    Ver Productos
+                                </a> 
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center mt-4">
+                <a th:href="@{/dashboard}" class="btn btn-light">
+                    Volver a la Página Principal
+                </a>
+            </div>
+
+        </div>
+        
+        <!-- FOOTER -->
+        <footer class="footer-custom text-center py-3 mt-auto">
+            <div class="container">
+                <span>© 2026 Lista de Compras Inc.
+                    Todos los derechos reservados.
+                </span>
+
+                <br>
+
+                <small>
+                    Powered by SpringBoot, Thymeleaf, Bootstrap, Muchos errores y desveladas
+                </small>
+
+            </div>
+        </footer>
+    </body>
+</html>
