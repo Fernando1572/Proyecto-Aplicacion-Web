@@ -8,8 +8,11 @@
 
         <!-- BOOTSTRAP CSS -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- BOOTSTRAP SCRIPT -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
         <!-- HOJA DE ESTILOS PERSONALIZADA -->
         <link rel="stylesheet" th:href="@{/css/lista.css}">
+        
     </head>
     <body>
         <!-- =========================================================
@@ -27,11 +30,9 @@
                     <img src="/img/logo.png" alt="Logo" class="logo">
 
                     <!-- Botón de cerrar sesión -->
-                    <form th:action="@{/logout}" method="post">
-                        <button class="btn btn-outline-danger">
-                            Cerrar Sesión
-                        </button>
-                    </form>
+                    <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalLogout">
+                        Cerrar Sesión
+                    </button>
                 </div>
 
                 <!-- =================================================
@@ -96,7 +97,7 @@
                         <label class="form-label">
                             Precio
                         </label>
-                        <input type="number" step="0.01" class="form-control" th:field="*{precio}">
+                        <input type="number" step="0.01" min="0" class="form-control" th:field="*{precio}">
                     </div>
 
                     <!-- Campo de categoria -->
@@ -148,5 +149,47 @@
                 
             </div>
         </footer>
+        
+        <!-- MODAL DE CIERRE DE SESIÓN -->
+        <div class="modal fade" id="modalLogout" tabindex="-1">
+            <!-- Contenedor principal del modal -->
+            <div class="modal-dialog">
+
+                <!-- Contenido del modal -->
+                <div class="modal-content">
+                    <div class="modal-header">
+
+                        <!-- Título -->
+                        <h5 class="modal-title">
+                            Confimar cierre de sesión
+                        </h5>
+                        <!-- Botón para cerrar el modal -->
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <!-- Mensaje de confirmación -->
+                    <div class="modal-body">
+                        ¿Seguro que deseas cerrar sesión?
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <!-- Botón para cancelar -->
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+
+                        <!-- Formulario para cerrar sesión -->
+                        <form th:action="@{/logout}" method="post">
+                            <button class="btn btn-danger">
+                                Cerrar Sesión
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        
     </body>
 </html>

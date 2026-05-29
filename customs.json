@@ -3,7 +3,9 @@
     "attributes": {
         "th:if": {},
         "th:text": {},
+        "th:id": {},
         "th:action": {},
+        "th:data-bs-target": {},
         "th:href": {
             "context": "link"
         },

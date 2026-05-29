@@ -8,6 +8,8 @@
 
         <!-- BOOTSTRAP CSS -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- BOOTSTRAP SCRIPT -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
         <!-- HOJA DE ESTILOS PERSONALIZADA -->
         <link rel="stylesheet" th:href="@{/css/lista.css}">
     </head>
@@ -17,7 +19,7 @@
              ========================================================== -->
         <nav class="navbar navbar-expand-lg navbar-custom px-4">
             <div class="container-fluid">
-                
+
                 <!-- =================================================
                         SECCIÓN IZQUIERDA
                      ================================================== -->
@@ -27,11 +29,9 @@
                     <img src="/img/logo.png" alt="Logo" class="logo">
 
                     <!-- Botón de cerrar sesión -->
-                    <form th:action="@{/logout}" method="post">
-                        <button class="btn btn-outline-danger">
-                            Cerrar Sesión
-                        </button>
-                    </form>
+                    <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalLogout">
+                        Cerrar Sesión
+                    </button>
                 </div>
 
                 <!-- =================================================
@@ -52,10 +52,10 @@
                 CONTENIDO PRINCIPAL
              ========================================================== -->
         <div class="container py-5">
-            
+
             <!-- Tarjeta principal -->
             <div class="card p-4">
-                
+
                 <!-- Título principal -->
                 <h1 class="mb-4">
                     Agregar Productos
@@ -76,7 +76,7 @@
                             <option value="">
                                 Seleccione un producto
                             </option>
-                            
+
                             <!-- Lista de productos ya dados de alta anteriormente -->
                             <option th:each="producto : ${productos}" th:value="${producto.id}" th:text="${producto.nombre}"></option>
                         </select>
@@ -95,7 +95,7 @@
                         <label class="form-label">
                             Prioridad
                         </label>
-                        
+
                         <!-- Opciones de prioridad -->
                         <select class="form-select" name="prioridad">
                             <option>Alta</option>
@@ -112,14 +112,14 @@
 
                 <!-- Separador -->
                 <hr class="my-5">
-                
+
                 <!-- =================================================
                         FORMULARIO PARA CREAR UN PRODUCTO NUEVO
                      ================================================= -->
                 <div class="card p-4">
                     <!-- Título -->
                     <h2 class="mb-4">Crear Producto Nuevo</h2>
-                    
+
                     <!-- Formulario -->
                     <form th:action="@{/listas/{id}/productos/nuevo(id=${lista.id})}" method="post">
 
@@ -144,7 +144,7 @@
                         <!-- Campo de Precio -->
                         <div class="mb-3">
                             <label class="form-label">Precio</label>
-                            <input type="number" step="0.01" class="form-control" name="precio" placeholder="Ingrese el precio del producto del producto" required>
+                            <input type="number" step="0.01" min="0" class="form-control" name="precio" placeholder="Ingrese el precio del producto del producto" required>
                         </div>
 
                         <!-- Campo de Categoria -->
@@ -152,10 +152,10 @@
                             <label class="form-label">Categoría</label>
 
                             <select class="form-select" name="categoriaId" required>
-                                
+
                                 <!-- Opción por defecto -->
                                 <option value="">Seleccione una categoría</option>
-                                
+
                                 <!-- Lista de categorías disponibles-->
                                 <option th:each="categoria : ${categorias}" th:value="${categoria.id}" th:text="${categoria.nombre}"></option>
                             </select>
@@ -172,7 +172,7 @@
                             <label class="form-label">Prioridad</label>
 
                             <select class="form-select" name="prioridad">
-                                
+
                                 <!-- Opciones de prioridad -->
                                 <option>Alta</option>
                                 <option>Media</option>
@@ -190,10 +190,10 @@
                 <!-- =================================================
                         TABLA DE PRODUCTOS AGREGADOS
                      ================================================= -->
-                
+
                 <!-- Separador -->
                 <hr class="my-5">
-                
+
                 <!-- Título -->
                 <h2 class="mb-4 text-white">
                     Productos Agregados
@@ -201,10 +201,10 @@
 
                 <!-- Contenedor responsive para la tabla -->
                 <div class="table-responsive">
-                    
+
                     <!-- Tabla principal -->
                     <table class="table table-primary table-striped table-hover">
-                        
+
                         <!-- Encabezado -->
                         <thead>
                             <tr>
@@ -224,7 +224,7 @@
                                 <!-- Mostrar imagen del producto -->
                                 <td>
                                     <!-- Mostrar imagen si existe -->
-                                    <img th:if="${detalle.producto.imagen != null && !#strings.isEmpty(detalle.producto.imagen)}" th:src="${detalle.producto.imagen}" alt="Producto" width="80" height="80" class="rouded object-fit-cover">
+                                    <img th:if="${detalle.producto.imagen != null && !#strings.isEmpty(detalle.producto.imagen)}" th:src="${detalle.producto.imagen}" alt="Producto" width="80" height="80" class="rounded object-fit-cover">
 
                                     <!-- Mostrar imagen por defecto si no existe -->
                                     <img th:if="${detalle.producto.imagen == null || #strings.isEmpty(detalle.producto.imagen)}" src="https://placehold.co/80x80?text=Sin+Imagen" alt="Sin imagen" class="rounded">
@@ -238,7 +238,7 @@
                                 <!-- Campo de prioridad de producto -->
                                 <td th:text="${detalle.prioridad}"></td>
                                 <!-- Campo de estado del producto -->
-                                <td></td>
+                                <td>
                                     <!-- Producto comprado -->
                                     <span th:if="${detalle.estado == true}" class="badge bg-success">
                                         Comprado
@@ -249,17 +249,65 @@
                                         Pendiente
                                     </span>
                                 </td>
-                                
+
                                 <!-- =====================================
                                         OPERACIONES
                                      ===================================== -->
                                 <td>
-                                    <!-- Formulario para eliminar producto -->
-                                    <form th:action="@{/listas/{listId}/productos/{prodId}/eliminar(listId=${detalle.lista.id}, prodId=${detalle.producto.id})}" method="post">
-                                        <button class="btn btn-danger btn-sm">Eliminar</button>
-                                    </form>
-                                </td>
+                                    <!-- Botón para eliminar producto -->
+                                    <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" th:data-bs-target="'#modalEliminar' + ${detalle.producto.id}">
+                                        Eliminar
+                                    </button>
 
+                                    <!-- Contenedor principal del modal -->
+                                    <div class="modal fade" th:id="'modalEliminar' + ${detalle.producto.id}" tabindex="-1">
+                                        
+                                        <!-- Contenido del modal -->
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+
+                                                <!-- ENCABEZADO DEL MODAL -->
+                                                <div class="modal-header">
+                                                    
+                                                    <!-- Título -->
+                                                    <h5 class="modal-title">
+                                                        Confirmar eliminación
+                                                    </h5>
+
+                                                    <!-- Botón para cerrar el modal -->
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+
+                                                <!-- Mensaje de confirmación -->
+                                                <div class="modal-body">
+
+                                                    ¿Deseas eliminar el producto
+                                                    <strong th:text="${detalle.producto.nombre}"></strong>
+                                                    de la lista?
+
+                                                </div>
+
+                                                
+                                                <div class="modal-footer">
+
+                                                    <!-- Botón para cancelar -->
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                                        Cancelar
+                                                    </button>
+
+                                                    <!-- Formulario para eliminar el producto -->
+                                                    <form th:action="@{/listas/{listId}/productos/{prodId}/eliminar(listId=${detalle.lista.id}, prodId=${detalle.producto.id})}" method="post">
+                                                        <button class="btn btn-danger">
+                                                            Eliminar
+                                                        </button>
+                                                    </form>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -270,7 +318,7 @@
                         BOTÓN PARA VOLVER AL DASHBOARD
                      ================================================= -->
                 <div class="text-center mt-4">
-                    
+
                     <!-- Botón para regresar a la página principal -->
                     <a th:href="@{/dashboard}" class="btn btn-outline-secondary w-100 mt-2">
                         Volver a la Página Principal
@@ -283,7 +331,7 @@
         <!-- FOOTER / PIE DE PÁGINA -->
         <footer class="footer-custom text-center py-3 mt-auto">
             <div class="container">
-                
+
                 <!-- Derechos -->
                 <span>© 2026 Lista de Compras Inc.
                     Todos los derechos reservados.
@@ -295,8 +343,50 @@
                 <small>
                     Powered by SpringBoot, Thymeleaf, Bootstrap, muchos errores y desveladas
                 </small>
-                
+
             </div>
         </footer>
+
+        <!-- MODAL DE CIERRE DE SESIÓN -->
+        <div class="modal fade" id="modalLogout" tabindex="-1">
+            <!-- Contenedor principal del modal -->
+            <div class="modal-dialog">
+
+                <!-- Contenido del modal -->
+                <div class="modal-content">
+                    <div class="modal-header">
+
+                        <!-- Título -->
+                        <h5 class="modal-title">
+                            Confimar cierre de sesión
+                        </h5>
+                        <!-- Botón para cerrar el modal -->
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <!-- Mensaje de confirmación -->
+                    <div class="modal-body">
+                        ¿Seguro que deseas cerrar sesión?
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <!-- Botón para cancelar -->
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+
+                        <!-- Formulario para cerrar sesión -->
+                        <form th:action="@{/logout}" method="post">
+                            <button class="btn btn-danger">
+                                Cerrar Sesión
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </body>
 </html>

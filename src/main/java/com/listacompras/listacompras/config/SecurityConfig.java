@@ -10,14 +10,16 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
- * ========================================================= CONFIGURACIÓN DE
- * SEGURIDAD DE SPRING SECURITY
+ * ========================================================= 
+ * CONFIGURACIÓN DE SEGURIDAD DE SPRING SECURITY
  * =========================================================
  *
- * Esta clase se encarga de: - Configurar la autenticación de usuarios. -
- * Definir qué rutas son públicas o privadas. - Configurar el login
- * personalizado. - Configurar el cierre de sesión. - Registrar el codificador
- * de contraseñas.
+ * Esta clase se encarga de: 
+ * - Configurar la autenticación de usuarios.
+ * - Definir qué rutas son públicas o privadas. 
+ * - Configurar el login personalizado. 
+ * - Configurar el cierre de sesión. 
+ * - Registrar el codificador de contraseñas.
  *
  * @author fer_g
  */
